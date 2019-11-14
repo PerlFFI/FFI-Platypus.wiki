@@ -12,7 +12,7 @@ my $ffi = FFI::Platypus->new( api => 1 );
 
 You should generally write all new code using the new API so that you can take advantage of the newer features and design fixes.  You may want to also consider upgrading your existing code to use the new API for the same reasons.
 
-The man enhancement you get is the ability to pass and return records by value in addition to as pointers of by reference.  This missing feature was a design bug in the original implementation of Platypus, and I am pleased to make this feature available.  In the old interface records are assumed to be pointers.  In the new interface they are assumed to be records, and you have to use the pointer decorator (*) to use pointers to records.
+The main enhancement you get is the ability to pass and return records by value in addition to as pointers of by reference.  This missing feature was a design bug in the original implementation of Platypus, and I am pleased to make this feature available.  In the old interface records are assumed to be pointers.  In the new interface they are assumed to be records, and you have to use the pointer decorator (`*`) to use pointers to records.
 
 ```perl
 # both versions:
