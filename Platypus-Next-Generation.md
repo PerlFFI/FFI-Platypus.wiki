@@ -64,8 +64,8 @@ Last, but not least, Platypus also now supports out of the box the common opaque
 ```c
 typedef struct foo_t;
 foo_t* foo_new();
-void foo_set_bar(const char *);
-const char *foo_get_bar();
+void foo_set_bar(foo_t*, const char *);
+const char *foo_get_bar(foo_t*);
 void foo_free(foo_t*);
 ```
 
