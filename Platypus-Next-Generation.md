@@ -1,5 +1,3 @@
-Platypus Next Generation
-
 Platypus is getting an update.  It’s not backward compatible, so you have to opt-in when you create the platypus instance.  That makes it backward compatible for all the old code you may or may not have written.  Please spread the word.
 
 ```perl
