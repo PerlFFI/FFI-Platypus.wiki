@@ -1,1 +1,1 @@
-* [API 1.00 Announcement]
+* [[API 1.00 Announcement]]
