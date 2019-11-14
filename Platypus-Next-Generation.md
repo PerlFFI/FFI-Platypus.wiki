@@ -97,4 +97,4 @@ $foo->set_bar("baz");
 my $baz = $foo->get_bar;
 ```
 
-If Platypus or the new API has piqued your interest or you have questions, we should definitely hang out!  Join us on <a href="https://kiwiirc.com/nextclient/#irc://irc.perl.org/#native?nick=mc-guest-?">#native on irc.perl.org</a>, check out the project on metacpan or github.  If in person interaction is more your jam, then I will be at DCBPW in Baltimore next year along with TPCiH in Houston.
+If Platypus or the new API has piqued your interest or you have questions, we should definitely hang out!  Join us on <a href="https://kiwiirc.com/nextclient/#irc://irc.perl.org/#native?nick=mc-guest-?">#native on irc.perl.org</a>, check out the project on <a href="https://metacpan.org/pod/FFI::Platypus">metacpan</a> or <a href="https://github.com/Perl5-FFI/">github</a>.  If in person interaction is more your jam, then I will be at <a href="https://dcbpw.org/dcbpw2020/">DCBPW in Baltimore</a> next year along with <a href="https://perlconference.us/tpc-2020-hou/">TPCiH in Houston</a>.
