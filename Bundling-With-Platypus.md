@@ -56,3 +56,64 @@ person_DESTROY(person_t *self) {
     free(self);
 }
 ```
+
+Now we can write a Perl class based on this C code:
+
+```perl
+package Person;
+
+use strict;
+use warnings;
+use 5.014;
+use FFI::Platypus 1.00;
+
+my $ffi = FFI::Platypus->new( api => 1 );
+
+# use the bundled code as a library
+$ffi->bundle;
+
+# use the person_ prefix
+$ffi->mangler(sub {
+    my $symbol = shift;
+    $symbol =~ s/^/person_/r;
+});
+
+# Create a custom type mapping for the person_t (C) and Person (perl)
+# classes.
+$ffi->type( 'object(Person)' => 'person_t' );
+
+$ffi->attach( new          => [ 'string', 'string', 'int' ] => 'person_t' );
+$ffi->attach( name         => [ 'person_t' ] => 'string' );
+$ffi->attach( lucky_number => [ 'person_t' ] => 'int' );
+$ffi->attach( DESTROY      => [ 'person_t' ] );
+
+1;
+```
+
+A few things here are worth noticing.  First of all we use the `bundle` method to find the C code that goes with this class.
+
+```perl
+$ffi->bundle
+```
+
+While we are developing this class it will:
+
+ 1. Find the code in the `ffi` directory,
+ 2. Compile it using the C compiler
+ 3. Link into a dynamic library
+ 4. Configure Platypus to use that dynamic library.
+
+Later on, I will show how we can use `ExtUtils::MakeMaker` to build this code at install time just once and use it at runtime, so it will:
+
+ 1. Find the dynamlic library already installed in the appropriate location
+ 2. Configure Platypus to use that
+
+Next we use the `mangler` method to tell Platypus that all the functions that we are interested in start with the `person_` prefix
+
+```perl
+# use the person_ prefix
+$ffi->mangler(sub {
+    my $symbol = shift;
+    $symbol =~ s/^/person_/r;
+});
+```
