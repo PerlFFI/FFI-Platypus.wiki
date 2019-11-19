@@ -34,7 +34,7 @@ typedef struct {
 person_t *
 person_new(const char *class, char *name, int lucky_number) {
     person_t *self;
-    self = malloc(sizeof(person_t));
+    self = calloc(1, sizeof(person_t));
     self->name = strdup(name);
     self->lucky_number = lucky_number;
     return self;
