@@ -75,7 +75,7 @@ $ffi->bundle;
 # use the person_ prefix
 $ffi->mangler(sub {
     my $symbol = shift;
-    $symbol =~ s/^/person_/r;
+    return "person_$symbol";
 });
 
 # Create a custom type mapping for the person_t (C) and Person (perl)
@@ -115,10 +115,9 @@ Under the covers both development and install time builds use `FFI::Build` to co
 Next we use the `mangler` method to tell Platypus that all the functions that we are interested in start with the `person_` prefix
 
 ```perl
-# use the person_ prefix
 $ffi->mangler(sub {
     my $symbol = shift;
-    $symbol =~ s/^/person_/r;
+    return "person_$symbol";
 });
 ```
 
