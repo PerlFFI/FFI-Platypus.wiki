@@ -199,5 +199,6 @@ sub MY::postamble {
 If you are using `Dist::Zilla`, there is a plugin for that: `Dist::Zilla::Plugin::FFI::Build`.  Just add this to your dist.ini:
 
 ```ini
+; even easier!
 [FFI::Build]
 ```
