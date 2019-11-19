@@ -18,7 +18,7 @@ my $ffi = FFI::Platypus->new( api => 1 );
 $ffi->lib( Alien::Libarchive3->dynamic_libs );
 ```
 
-What you might not realize is that you can also bundle your own compiled code with your Perl extension.  There are a couple of reasons that you might want to do this.  For one you might have a tight loop in your Perl application that would benefit from the speed that a compiled language would give you.  For another, you might need to write a little code to smooth over the edges of an FFI unfriendly library.  Whatever the case, all you need to do is throw some C code into a directory named `ffi`.  Lets' use this simple `person_t` class written in C.
+What you might not realize is that you can also bundle your own compiled code with your Perl extension.  There are a couple of reasons that you might want to do this.  For one you might have a tight loop in your Perl application that would benefit from the speed that a compiled language would give you.  For another, you might need to write a little code to smooth over the edges of an FFI unfriendly library.  C++ for example is quite unfriendly to FFI if it doesn't provide a C layer, and this allows you to bundle your own C layer.  Whatever the case, all you need to do is throw some C code into a directory named `ffi`.  Lets' use this simple `person_t` class written in C.
 
 ```c
 /* lives in ffi/person.c */
