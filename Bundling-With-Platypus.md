@@ -167,7 +167,7 @@ say $plicease->name;
 say $plicease->lucky_number;
 ```
 
-Notice that the user of the `Person` class in Perl doesn't need to know or care that the underlying implementation is FFI.  The program works:
+Notice that the user of the `Person` class in Perl doesn't need to know or care that the underlying implementation is FFI.  The program just works:
 
 ```
 $ perl -Ilib person.pl
