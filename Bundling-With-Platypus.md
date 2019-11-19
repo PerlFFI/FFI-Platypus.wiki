@@ -108,7 +108,7 @@ Later on, I will show how we can use `ExtUtils::MakeMaker` to build this code at
  1. Find the dynamlic library already installed in the appropriate location
  2. Configure Platypus to use that
 
-Because the code is compiled just once at install time, you don't need to have a compiler on your production system, just on your development and build systems.  This makes the prerequisites for your distribution no more onerous than bundling code with XS.  (Arguably its easier actually because you don't have to build your bundled code as a separate step with Platypus).
+Because the code is compiled just once at install time, you don't need to have a compiler on your production system, just on your development and build systems.  This makes the prerequisites for your distribution no more onerous than bundling code with XS.  (Arguably its easier actually because you don't have to build your bundled code as a separate step with Platypus in develop mode).
 
 Under the covers both development and install time builds use `FFI::Build` to compile and link the dynamic library as necessary.  It's a modular system which can support other languages, like Fortran, Rust or even Go.  This means that you can write your Perl extension in languages other than C, and leverage the available code libraries in a wide variety of programming languages.
 
