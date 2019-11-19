@@ -110,7 +110,7 @@ Later on, I will show how we can use `ExtUtils::MakeMaker` to build this code at
 
 Because the code is compiled just once at install time, you don't need to have a compiler on your production system, just on your development and build systems.  This makes the prerequisites for your distribution no more onerous than bundling code with XS.  (Arguably its easier actually because you don't have to build your bundled code as a separate step with Platypus in develop mode).
 
-Under the covers both development and install time builds use `FFI::Build` to compile and link the dynamic library as necessary.  It's a modular system which can support other languages, like Fortran, Rust or even Go.  This means that you can write your Perl extension in languages other than C, and leverage the available code libraries in a wide variety of programming languages.
+Under the covers both development and install time builds use `FFI::Build` to compile and link the dynamic library as necessary.  It's a modular system which can support other languages, like Fortran, Rust or even Go.  This means that you can write your Perl extension in languages other than C, and leverage the available code libraries in a wide variety of programming languages.  `FFI::Build` is even smart enough to check time stamps on the libraries and source code so that if the source code hasn't changed they won't be re-built.
 
 Next we use the `mangler` method to tell Platypus that all the functions that we are interested in start with the `person_` prefix
 
