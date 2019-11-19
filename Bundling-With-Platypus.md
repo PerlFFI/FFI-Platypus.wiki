@@ -124,7 +124,7 @@ $ffi->mangler(sub {
 
 This is handy because for our Perl class we will want to attach the method names without the `person_` prefix, since the methods will already be scoped inside the `Person` class.
 
-Finally we define a custom type to map between C and Perl space for our Person class:
+For the last step before defining our methods we need to define a custom type to map between C and Perl space for our Person class:
 
 ```perl
 $ffi->type( 'object(Person)' => 'person_t' );
@@ -132,7 +132,16 @@ $ffi->type( 'object(Person)' => 'person_t' );
 
 The `object` type is new to Platypus as of 1.00 and requires the version 1 API be enabled.  It makes it easy to write bindings for libraries that use opaque pointers as object references.  It's a common pattern as demonstrated by the `person_t` class above.  In Perl space the object is stored as a reference to an opaque pointer.
 
-Now we can use this class from Perl:
+The last part of the module just creates the Person methods using the Platypus `attach` method.
+
+```perl
+$ffi->attach( new          => [ 'string', 'string', 'int' ] => 'person_t' );
+$ffi->attach( name         => [ 'person_t' ] => 'string' );
+$ffi->attach( lucky_number => [ 'person_t' ] => 'int' );
+$ffi->attach( DESTROY      => [ 'person_t' ] );
+```
+
+Now we can use this class from our Perl script:
 
 ```perl
 use 5.010;
