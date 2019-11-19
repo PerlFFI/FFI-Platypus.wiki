@@ -141,7 +141,11 @@ $ffi->attach( lucky_number => [ 'person_t' ] => 'int' );
 $ffi->attach( DESTROY      => [ 'person_t' ] );
 ```
 
-We've written the C interface so that it works nicely as a Perl class.  If you are using this for an existing library that doesn't have such a Perl friendly interface you can use function wrappers to smooth over the differences.  Often the `new` function of a C class like this won't take the class name as a first argument (why would it?).  If our `person_t` class didn't take (and ignore) the class name we could write the binding for that function like this:
+We've written the C interface so that it works nicely as a Perl class.  If you are using this for an existing library that doesn't have such a Perl friendly interface you can use function wrappers to smooth over the differences.  For example, often the `new` function of a C class like this won't take the class name as a first argument (why would it?).  If our `person_t` class didn't take (and ignore) the class name we could write the wrapper for that function like this:
+
+```c
+person_t * person_new(char *name, int lucky_number);
+```
 
 ```perl
 $ffi->attach( new => [ 'string', 'int' ] => 'person_t' => sub {
