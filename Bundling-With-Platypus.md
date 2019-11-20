@@ -121,7 +121,11 @@ $ffi->mangler(sub {
 });
 ```
 
-This is handy because for our Perl class we will want to attach the method names without the `person_` prefix, since the methods will already be scoped inside the `Person` class.
+This is a nice short-cut if you have lots of methods that will save you some typing.  More importantly it is also handy because for our Perl class we will want to attach the method names without the `person_` prefix, since the methods will already be scoped inside the `Person` class.  Without this little trick you'd have to specify both the C and the Perl names in your call to attach:
+
+```perl
+$ffi->attach( [ person_new => 'new' ] => [ 'string', 'string', 'int' ] => 'person_t' );
+```
 
 For the last step before defining our methods we need to define a custom type to map between C and Perl space for our Person class:
 
