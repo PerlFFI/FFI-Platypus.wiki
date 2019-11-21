@@ -73,6 +73,7 @@ package Archive::Libarchive::FFI {
   use base qw( Exporter );
 
   my $ffi = FFI::Platypus->new( api => 1 );
+  $ffi->find_lib( lib => 'libarchive' );
   $ffi->bundle;
 
   # use this trick to export all constants with the ARCHIVE_ prefix:
@@ -106,4 +107,4 @@ $ffi->type( 'senum' => 'archive_error_code_t' );
 
 This type alias can be used for any function that returns an error in this way.
 
-We've learned today that there are a couple of ways to get constants out of C header files into your Perl program using FFI.  Ideally there aren't a lot of magic numbers like this and maybe you can just put them in your .pm file as constants.  If not then there is a nifty bundle interface that lets you define constants in Perl space from C space.  We also learned that enums are conceptually quite similar to constants, but care needs to be taken about which types you use if you want your program to be portable.
+We've learned today that there are a couple of ways to get constants out of C header files into your Perl program using FFI.  Ideally there aren't a lot of magic numbers like this in whatever library you are adapting and maybe you can just put them in your .pm file as constants.  If not then there is a nifty bundle interface that lets you define constants in Perl space from C space.  We also learned that enums are conceptually quite similar to constants, but care needs to be taken about which types you use if you want your program to be portable.
