@@ -112,6 +112,13 @@ Because the code is compiled just once at install time, you don't need to have a
 
 Under the covers both development and install time builds use `FFI::Build` to compile and link the dynamic library as necessary.  It's a modular system which can support other languages, like Fortran, Rust or even Go.  This means that you can write your Perl extension in languages other than C, and leverage the available code libraries in a wide variety of programming languages.  `FFI::Build` is even smart enough to check time stamps on the libraries and source code so that if the source code hasn't changed they won't be re-built.
 
+Side note: you can use both the `bundle` method and the `lib` attribute with the same Platypus instance.  This can be helpful when dealing with an FFI-unfriendly library that requires a little C code to work with FFI, extracting constants from a header file (I will discuss this in another entry), or if you just need to write some auxiliary C code to go along with your bindings.
+
+```perl
+$ffi->lib( find_lib_or_die(lib => "foo") );  # finds libfoo.so or local platform equivalent
+$ffi->bundle;                                # finds or builds the bundled dynamic library
+```
+
 Next we use the `mangler` method to tell Platypus that all the functions that we are interested in start with the `person_` prefix
 
 ```perl
