@@ -238,4 +238,4 @@ If you are using `Dist::Zilla`, there is a plugin for that: `Dist::Zilla::Plugin
 [FFI::Build]
 ```
 
-We've learned today that we can bundle C code with our Perl distribution using FFI instead of XS.  This allows us to implement part of our Perl application in C, or to interface more easily with FFI-unfriendly libraries more easily.  We also saw the new Platypus `object` type in action, and how it works with opaque pointer objects in C.  I mentioned that the same system that lets you bundle C code, is extendable and can be used to bundle other compiled languages, like Fortran, Rust or Go, which we will demonstrate in the future.
+We've learned today that we can bundle C code with our Perl distribution using FFI instead of XS.  This allows us to implement part of our Perl application in C, or to interface more easily with FFI-unfriendly libraries.  We also saw the new Platypus `object` type in action, and how it works with opaque pointer objects in C.  I mentioned that the same system that lets you bundle C code, is extendable and can be used to bundle other compiled languages, like Fortran, Rust or Go, which we will demonstrate in the future.
