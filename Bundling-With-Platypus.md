@@ -172,26 +172,14 @@ is $plicease->lucky_number, 42;
 done_testing;
 ```
 
-Notice that the user of the `Person` class in Perl doesn't need to know or care that the underlying implementation is FFI.  The module just works:
+Notice that the user of the `Person` class in Perl doesn't need to know or care that the underlying implementation is FFI.  The test just works:
 
 ```
-$ perl Makefile.PL 
-Generating a Unix-style Makefile
-Writing Makefile for Person
-Writing MYMETA.yml and MYMETA.json
-$ make
-cp lib/Person.pm blib/lib/Person.pm
-"/usr/bin/perl" -MFFI::Build::MM=cmd -e fbx_build
-CC ffi/person.c
-LD blib/lib/auto/share/dist/Person/lib/libPerson.so
-$ make test
-"/usr/bin/perl" -MFFI::Build::MM=cmd -e fbx_build
-"/usr/bin/perl" -MFFI::Build::MM=cmd -e fbx_test
-PERL_DL_NONLAZY=1 "/usr/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
-t/basic.t .. ok   
-All tests successful.
-Files=1, Tests=2,  0 wallclock secs ( 0.01 usr  0.00 sys +  0.07 cusr  0.00 csys =  0.08 CPU)
-Result: PASS
+veracious% perl -Ilib t/basic.t 
+# Seeded srand with seed '20191121' from local date.
+ok 1
+ok 2
+1..2
 ```
 
 Finally, I promised to show you how to write your `Makefile.PL` so that you can bundle your code with your distribution.  There is a helper class `FFI::Build::MM` for that!
@@ -213,6 +201,26 @@ WriteMakefile($fbmm->mm_args(
 sub MY::postamble {
   $fbmm->mm_postamble;
 }
+```
+
+```
+$ perl Makefile.PL 
+Generating a Unix-style Makefile
+Writing Makefile for Person
+Writing MYMETA.yml and MYMETA.json
+$ make
+cp lib/Person.pm blib/lib/Person.pm
+"/usr/bin/perl" -MFFI::Build::MM=cmd -e fbx_build
+CC ffi/person.c
+LD blib/lib/auto/share/dist/Person/lib/libPerson.so
+$ make test
+"/usr/bin/perl" -MFFI::Build::MM=cmd -e fbx_build
+"/usr/bin/perl" -MFFI::Build::MM=cmd -e fbx_test
+PERL_DL_NONLAZY=1 "/usr/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/basic.t .. ok   
+All tests successful.
+Files=1, Tests=2,  0 wallclock secs ( 0.01 usr  0.00 sys +  0.07 cusr  0.00 csys =  0.08 CPU)
+Result: PASS
 ```
 
 If you are using `Dist::Zilla`, there is a plugin for that: `Dist::Zilla::Plugin::FFI::Build`.  Just add this to your dist.ini:
