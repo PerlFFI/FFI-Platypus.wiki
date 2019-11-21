@@ -96,7 +96,7 @@ enum archive_error_code_t {
 }
 ```
 
-From Perl / Platypus you an define the *values* the same way as before, but the actual type you should use is `senum`:
+From Perl / Platypus you an define the *values* the same way as before, but the actual type you should use is `senum`, since the possible values include negative numbers.  If they were all zero or positive, then we would use `enum`.
 
 ```perl
 use FFI::Platypus 1.00;
@@ -105,3 +105,5 @@ $ffi->type( 'senum' => 'archive_error_code_t' );
 ```
 
 This type alias can be used for any function that returns an error in this way.
+
+We've learned today that there are a couple of ways to get constants out of C header files into your Perl program using FFI.  Ideally there aren't a lot of magic numbers like this and maybe you can just put them in your .pm file as constants.  If not then there is a nifty bundle interface that lets you define constants in Perl space from C space.  We also learned that enums are conceptually quite similar to constants, but care needs to be taken about which types you use if you want your program to be portable.
