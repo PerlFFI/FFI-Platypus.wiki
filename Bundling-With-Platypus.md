@@ -13,7 +13,6 @@ You may even know that Platypus integrates nicely with Alien for seamless instil
 ```perl
 use FFI::Platypus 1.00;
 use Alien::Libarchive3;
-use FFI::CheckLib qw( find_lib_or_die );
 my $ffi = FFI::Platypus->new( api => 1 );
 $ffi->lib( Alien::Libarchive3->dynamic_libs );
 ```
