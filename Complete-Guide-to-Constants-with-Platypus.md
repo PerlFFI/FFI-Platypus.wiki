@@ -73,7 +73,7 @@ package Archive::Libarchive::FFI {
   use base qw( Exporter );
 
   my $ffi = FFI::Platypus->new( api => 1 );
-  $ffi->find_lib( lib => 'libarchive' );
+  $ffi->find_lib( lib => 'archive' );
   $ffi->bundle;
 
   # use this trick to export all constants with the ARCHIVE_ prefix:
