@@ -62,4 +62,46 @@ void ffi_pl_bundle_constant(const char *package, ffi_platypus_constant_t *c)
 }
 ```
 
-The API for the `ffi_platypus_const_t` object lets you define different type of constants.  See [FFI::Platypus::Constant](https://metacpan.org/pod/FFI::Platypus::Constant) for more details
+The API for the `ffi_platypus_const_t` object lets you define different type of constants.  See [FFI::Platypus::Constant](https://metacpan.org/pod/FFI::Platypus::Constant) for more details.  The Perl code that goes along with this doesn't have to do anything special except for to call `$ffi->bundle`, which means that if you need to add or modify constants you only need to do it in one place:
+
+```perl
+package Archive::Libarchive::FFI {
+
+  use strict;
+  use warnings;
+  use FFI::Platypus 1.00;
+  use base qw( Exporter );
+
+  my $ffi = FFI::Platypus->new( api => 1 );
+  $ffi->bundle;
+
+  # use this trick to export all constants with the ARCHIVE_ prefix:
+  our @EXPORT = grep /^ARCHIVE_/, Archive::Libarchive::FFI::
+  ...
+}
+```
+
+What about enums?  The names for enum values work essentially the same as constants from an FFI perspective.  They are lost when you create a dynamic library, so you can use either method for defining the values in your bundled C code or in your .pm file.  What type you use may not be so clear.  enums are usually represented as an integer type of some kind, but the C standard doesn't say exactly how big or if it should be signed.  (perhaps obviously enums with negative values should be stored as signed integers, but for enums that happen to have only positive values, it is not as clear).
+
+To save you some work, Platypus probes the C compiler at install time to see what actual integer types are used for "signed" and "unsigned" enums.  Thus, if libarchive had chosen an enum instead of `#define` constants for its error code, its header file might looks something like this:
+
+```c
+enum archive_error_code_t {
+  ARCHIVE_EOF    = 1,
+  ARCHIVE_OK     = 0,
+  ARCHIVE_RETRY  = -10,
+  ARCHIVE_WARN   = -20,
+  ARCHIVE_FAILED = -25,
+  ARCHIVE_FATAL  = -30,
+}
+```
+
+From Perl / Platypus you an define the *values* the same way as before, but the actual type you should use is `senum`:
+
+```perl
+use FFI::Platypus 1.00;
+my $ffi = FFI::Platypus->new( api => 1 );
+$ffi->type( 'senum' => 'archive_error_code_t' );
+```
+
+This type alias can be used for any function that returns an error in this way.
