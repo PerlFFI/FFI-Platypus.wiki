@@ -43,4 +43,23 @@ int const_archive_eof() { return ARCHIVE_EOF; }
 ...
 ```
 
-This adds a lot of overhead though, it would be nice if you could define all the constants that you need from C space in one fell swoop.  Fortunately the Platypus bundle interface provides a mechanism for doing exactly that!
+This adds a lot of overhead though.  Each constant has to have its own function, and the return value never changes.  There will be a lot of repetition in the corresponding .pm file to create the bindings to each constant function.  it would be nice if you could define all the constants that you need from C space in one fell swoop.  Fortunately the Platypus bundle interface provides a mechanism for doing exactly that!
+
+```c
+/* lives in ffi/constant.c */
+
+#include <ffi_platypus_bundle.h>
+#include <archive.h>
+
+void ffi_pl_bundle_constant(const char *package, ffi_platypus_constant_t *c)
+{
+  c->set_int("ARCHIVE_EOF", ARCHIVE_EOF);
+  c->set_int("ARCHIVE_OK", ARCHIVE_OK);
+  c->set_int("ARCHIVE_RETRY", ARCHIVE_RETRY);
+  c->set_int("ARCHIVE_WARN", ARCHIVE_WARN);
+  c->set_int("ARCHIVE_FAILED", ARCHIVE_FAILED);
+  c->set_int("ARCHIVE_FATAL", ARCHIVE_FATAL);
+}
+```
+
+The API for the `ffi_platypus_const_t` object lets you define different type of constants.  See [FFI::Platypus::Constant](https://metacpan.org/pod/FFI::Platypus::Constant) for more details
