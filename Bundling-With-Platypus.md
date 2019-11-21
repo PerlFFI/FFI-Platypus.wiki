@@ -8,7 +8,7 @@ my $ffi = FFI::Platypus->new( api => 1 );
 $ffi->lib( find_lib_or_die( lib => 'archive' ) );
 ```
 
-You may even know that Platypus integrates nicely with Alien for seamless instillation experience, even if the library isn't already installed:
+You may even know that Platypus integrates nicely with Alien for seamless installation experience, even if the library isn't already installed:
 
 ```perl
 use FFI::Platypus 1.00;
