@@ -76,7 +76,7 @@ package Archive::Libarchive::FFI {
   $ffi->bundle;
 
   # use this trick to export all constants with the ARCHIVE_ prefix:
-  our @EXPORT = grep /^ARCHIVE_/, Archive::Libarchive::FFI::
+  our @EXPORT = grep /^ARCHIVE_/, keys %Archive::Libarchive::FFI::
   ...
 }
 ```
