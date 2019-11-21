@@ -1,4 +1,4 @@
-A common pattern in C code is to use an integer return type to indicate a non-integer concept.  Probably the most common example is an error code.  The user of this API knows what the non-integer concepts are because they are usually defined in the header file as `#define` macro/constants.  For example the libarchive library provides these constants in its header files for dealing with errors:
+A common pattern in C code is to use an integer return type to indicate a non-integer concept.  Probably the most common example is an error code.  The user of this API knows what integer codes map to the non-integer concepts, as they will be defined in the header file as `#define` macro/constants (I will also discuss enums later which are similar).  For example the libarchive library provides these constants in its header files for dealing with errors:
 
 ```c
 /*
@@ -32,3 +32,15 @@ use constant ARCHIVE_FATAL  => -30;
 
 ...
 ```
+
+This starts to break down when there are hundreds of constants, or if they change from version to version, or if they depend on system defined constants (image like the maximum length of a file path, or the size of a `long int`).  One way to deal with this would be to bundle some C code with your distribution (See [[Bundling With Platypus]]) with functions that provide the name/value mappings:
+
+```c
+#include <archive.h>
+
+int const_archive_ok() { return ARCHIVE_OK; }
+int const_archive_eof() { return ARCHIVE_EOF; }
+...
+```
+
+This adds a lot of overhead though, it would be nice if you could define all the constants that you need from C space in one fell swoop.  Fortunately the Platypus bundle interface provides a mechanism for doing exactly that!
