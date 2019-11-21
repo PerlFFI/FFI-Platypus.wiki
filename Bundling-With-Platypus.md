@@ -187,19 +187,27 @@ Finally, I promised to show you how to write your `Makefile.PL` so that you can 
 ```perl
 use ExtUtils::MakeMaker;
 use FFI::Build::MM;
- 
+
 my $fbmm = FFI::Build::MM->new;
- 
+
 WriteMakefile($fbmm->mm_args(
-  ABSTRACT     => 'My Person class',
-  DISTNAME     => 'Person',
-  NAME         => 'Person',
-  VERSION_FROM => 'lib/Person.pm',
-  ...
+    ABSTRACT       => 'My Person class',
+    DISTNAME       => 'Person',
+    NAME           => 'Person',
+    VERSION_FROM   => 'lib/Person.pm',
+    BUILD_REQUIRES => {
+        'FFI::Build::MM'          => '1.00',
+    },
+    PREREQ_PM => {
+        'FFI::Platypus'             => '1.00',
+    },
+    TEST_REQUIRES => {
+        'Test2::V0' => '0',
+    },
 ));
- 
+
 sub MY::postamble {
-  $fbmm->mm_postamble;
+     $fbmm->mm_postamble;
 }
 ```
 
