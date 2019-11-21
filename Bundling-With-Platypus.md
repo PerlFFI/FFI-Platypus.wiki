@@ -172,7 +172,7 @@ is $plicease->lucky_number, 42;
 done_testing;
 ```
 
-Notice that the user of the `Person` class in Perl doesn't need to know or care that the underlying implementation is FFI.  The test just works:
+Notice that the user of the `Person` class in Perl doesn't need to know or care that the underlying implementation is in C or uses FFI.  The test just works:
 
 ```
 veracious% perl -Ilib t/basic.t 
