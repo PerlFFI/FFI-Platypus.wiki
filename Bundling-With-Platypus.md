@@ -158,24 +158,40 @@ $ffi->attach( new => [ 'string', 'int' ] => 'person_t' => sub {
 });
 ```
 
-Now we can use this class from our Perl script:
+Now we could use this from our Perl script, but lets write a test first:
 
 ```perl
-use 5.010;
+use Test2::V0;
 use Person;
 
-my $plicease = Person->new( 'Graham Ollis', 42 );
+my $plicease = Person->new("Graham Ollis", 42);
 
-say $plicease->name;
-say $plicease->lucky_number;
+is $plicease->name, "Graham Ollis";
+is $plicease->lucky_number, 42;
+
+done_testing;
 ```
 
-Notice that the user of the `Person` class in Perl doesn't need to know or care that the underlying implementation is FFI.  The program just works:
+Notice that the user of the `Person` class in Perl doesn't need to know or care that the underlying implementation is FFI.  The module just works:
 
 ```
-$ perl -Ilib person.pl
-Graham Ollis
-42
+$ perl Makefile.PL 
+Generating a Unix-style Makefile
+Writing Makefile for Person
+Writing MYMETA.yml and MYMETA.json
+$ make
+cp lib/Person.pm blib/lib/Person.pm
+"/usr/bin/perl" -MFFI::Build::MM=cmd -e fbx_build
+CC ffi/person.c
+LD blib/lib/auto/share/dist/Person/lib/libPerson.so
+$ make test
+"/usr/bin/perl" -MFFI::Build::MM=cmd -e fbx_build
+"/usr/bin/perl" -MFFI::Build::MM=cmd -e fbx_test
+PERL_DL_NONLAZY=1 "/usr/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+t/basic.t .. ok   
+All tests successful.
+Files=1, Tests=2,  0 wallclock secs ( 0.01 usr  0.00 sys +  0.07 cusr  0.00 csys =  0.08 CPU)
+Result: PASS
 ```
 
 Finally, I promised to show you how to write your `Makefile.PL` so that you can bundle your code with your distribution.  There is a helper class `FFI::Build::MM` for that!
