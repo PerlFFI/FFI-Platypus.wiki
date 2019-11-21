@@ -43,7 +43,7 @@ int const_archive_eof() { return ARCHIVE_EOF; }
 ...
 ```
 
-This adds a lot of overhead though.  Each constant has to have its own function, and the return value never changes.  There will be a lot of repetition in the corresponding .pm file to create the bindings to each constant function.  it would be nice if you could define all the constants that you need from C space in one fell swoop.  Fortunately the Platypus bundle interface provides a mechanism for doing exactly that!
+This adds a lot of overhead though.  Each constant has to have its own function, and the return value never changes.  There will be a lot of repetition in the corresponding .pm file to create the bindings to each constant function.  it would be nice if you could define all the constants that you need in Perl space from C space in one fell swoop.  Fortunately the Platypus bundle interface provides a mechanism for doing exactly that!
 
 ```c
 /* lives in ffi/constant.c */
