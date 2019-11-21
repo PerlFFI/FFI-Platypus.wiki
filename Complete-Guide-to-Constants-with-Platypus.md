@@ -33,7 +33,7 @@ use constant ARCHIVE_FATAL  => -30;
 ...
 ```
 
-This starts to break down when there are hundreds of constants, or if they change from version to version, or if they depend on system defined constants (image like the maximum length of a file path, or the size of a `long int`).  One way to deal with this would be to bundle some C code with your distribution (See [[Bundling With Platypus]]) with functions that provide the name/value mappings:
+This starts to break down when there are hundreds of constants, or if they change from version to version, or if they depend on system defined constants (like the maximum length of a file path, or the size of a `long int`).  One way to deal with this would be to bundle some C code with your distribution (See [[Bundling With Platypus]]) with functions that provide the name/value mappings:
 
 ```c
 #include <archive.h>
