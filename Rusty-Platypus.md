@@ -21,7 +21,7 @@ $ cargo new --lib --name person ffi
 We need to make sure that cargo builds a dynamic library, because that is the only sort of library that
 we can use from Perl using Platypus.  Edit `ffi/Cargo.toml`, and add this stanza to the configuration.
 
-```
+```toml
 [lib]
 crate-type = ["dylib"]
 ```
@@ -29,7 +29,7 @@ crate-type = ["dylib"]
 Cargo will have created a `ffi/src/lib.rs` file from a template for you.  Here is the person library 
 that we wrote in C, this time in Rust.  (May not be ideomatic Rust, I'm still learning the language).
 
-```
+```rust
 use std::ffi::CString;
 use std::ffi::c_void;
 use std::ffi::CStr;
