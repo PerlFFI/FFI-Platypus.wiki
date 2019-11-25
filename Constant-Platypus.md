@@ -1,4 +1,4 @@
-A common pattern in C code is to use an integer return type to indicate a non-integer concept.  Probably the most common example is an error code.  The user of this API knows what integer codes map to the non-integer concepts, as they will be defined in the header file as `#define` macro/constants (I will also discuss enums later which are similar).  For example the libarchive library provides these constants in its header files for dealing with errors:
+A common challenge in calling C functions from any language other than C or C++ is dealing with constants.  In C these are usually implemented using `#define` pre-processor directives which are lost by the time the code is linked into a dynamic library.  (In fact it is lost before the source is even compiled, since it is a pre-processor directive).  For example, the libarchive library provides these constants in its header file for dealing with errors:
 
 ```c
 /*
@@ -16,7 +16,9 @@ A common pattern in C code is to use an integer return type to indicate a non-in
 #define ARCHIVE_FATAL   (-30)   /* No more operations are possible. */
 ```
 
-This is a challenge for FFI wrappers around such APIs because these constant names are not in the dynamic libraries used by FFI.  If there are only a few constants, and if they are relatively stable (as is the case with libarchive), then it might be easiest to just define equivalent values in Perl space with the same names:
+(I'll also discuss enumerated types (enums), which are in some ways similar, but in some ways provide additional challenges).
+
+This is especially a challenge for writing FFI bindings in dynamic languages like Perl using FFI::Platypus.  If there are only a few constants, and if they are relatively stable (as is the case with libarchive), then it might be easiest to just define equivalent values in Perl space with the same names:
 
 ```perl
 package Archive::Libarchive::FFI;
@@ -43,7 +45,7 @@ int const_archive_eof() { return ARCHIVE_EOF; }
 ...
 ```
 
-This adds a lot of overhead though.  Each constant has to have its own function, and the return value never changes.  There will be a lot of repetition in the corresponding .pm file to create the bindings to each constant function.  it would be nice if you could define all the constants that you need in Perl space from C space in one fell swoop.  Fortunately the Platypus bundle interface provides a mechanism for doing exactly that!
+This adds a lot of overhead though, for something that will never change.  Each constant has to have its own function, and the return value never changes.  There will be a lot of repetition in the corresponding .pm file to create the bindings to each constant function.  It would be nice if you could define all the constants that are needed in Perl space from C space in one fell swoop.  Fortunately the Platypus bundle interface provides a mechanism for doing exactly that!
 
 ```c
 /* lives in ffi/constant.c */
@@ -53,16 +55,16 @@ This adds a lot of overhead though.  Each constant has to have its own function,
 
 void ffi_pl_bundle_constant(const char *package, ffi_platypus_constant_t *c)
 {
-  c->set_int("ARCHIVE_EOF", ARCHIVE_EOF);
-  c->set_int("ARCHIVE_OK", ARCHIVE_OK);
-  c->set_int("ARCHIVE_RETRY", ARCHIVE_RETRY);
-  c->set_int("ARCHIVE_WARN", ARCHIVE_WARN);
+  c->set_int("ARCHIVE_EOF",    ARCHIVE_EOF);
+  c->set_int("ARCHIVE_OK",     ARCHIVE_OK);
+  c->set_int("ARCHIVE_RETRY",  ARCHIVE_RETRY);
+  c->set_int("ARCHIVE_WARN",   ARCHIVE_WARN);
   c->set_int("ARCHIVE_FAILED", ARCHIVE_FAILED);
-  c->set_int("ARCHIVE_FATAL", ARCHIVE_FATAL);
+  c->set_int("ARCHIVE_FATAL",  ARCHIVE_FATAL);
 }
 ```
 
-The API for the `ffi_platypus_const_t` object lets you define different type of constants.  See [FFI::Platypus::Constant](https://metacpan.org/pod/FFI::Platypus::Constant) for more details.  The Perl code that goes along with this doesn't have to do anything special except for to call `$ffi->bundle`, which means that if you need to add or modify constants you only need to do it in one place:
+The API for the `ffi_platypus_const_t` object lets you define different types of constants.  See [FFI::Platypus::Constant](https://metacpan.org/pod/FFI::Platypus::Constant) for more details.  The Perl code that goes along with this doesn't have to do anything special except for to call `$ffi->bundle`, which means that if you need to add or modify constants you only need to do it in one place:
 
 ```perl
 package Archive::Libarchive::FFI {
@@ -82,7 +84,9 @@ package Archive::Libarchive::FFI {
 }
 ```
 
-What about enums?  The names for enum values work essentially the same as constants from an FFI perspective.  They are lost when you create a dynamic library, so you can use either method for defining the values in your bundled C code or in your .pm file.  What type you use may not be so clear.  enums are usually represented as an integer type of some kind, but the C standard doesn't say exactly how big or if it should be signed.  (perhaps obviously enums with negative values should be stored as signed integers, but for enums that happen to have only positive values, it is not as clear).
+What about enumerated types (enums)?  The names for enum values work essentially the same as constants from an FFI perspective.  They are lost when you create a dynamic library, so you can use either method for defining the values in your bundled C code or in your .pm file.  What type you should use may not be so clear.  Enums are usually represented as an integer type of some kind, but the C standard doesn't say exactly how big or if it should be signed.  (perhaps obviously enums with negative values should be stored as signed integers, but for enums that happen to have only positive values, it is not as clear).
+
+If you knew that enums were stored as unsigned 32bit integers on your platform, you could use `sint32`.  Your bindings wouldn't be portable to other platforms though, so don't do that!
 
 To save you some work, Platypus probes the C compiler at install time to see what actual integer types are used for "signed" and "unsigned" enums.  Thus, if libarchive had chosen an enum instead of `#define` constants for its error code, its header file might looks something like this:
 
@@ -97,7 +101,7 @@ enum archive_error_code_t {
 }
 ```
 
-From Perl / Platypus you an define the *values* the same way as before, but the actual type you should use is `senum`, since the possible values include negative numbers.  If they were all zero or positive, then we would use `enum`.
+From Perl / Platypus you can define the *values* the same way as before, but the actual type you should use is `senum`, since the possible values include negative numbers.  If they were all zero or positive, then we would use `enum`.
 
 ```perl
 use FFI::Platypus 1.00;
