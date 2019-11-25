@@ -18,7 +18,7 @@ A common challenge in calling C functions from any language other than C or C++ 
 
 (I'll also discuss enumerated types (enums), which are in some ways similar, but in some ways provide additional challenges).
 
-This is especially a challenge for writing FFI bindings in dynamic languages like Perl using FFI::Platypus.  If there are only a few constants, and if they are relatively stable (as is the case with libarchive), then it might be easiest to just define equivalent values in Perl space with the same names:
+This is especially a challenge for writing FFI bindings in dynamic languages like Perl using [FFI::Platypus](https://metacpan.org/pod/FFI::Platypus).  If there are only a few constants, and if they are relatively stable (as is the case with libarchive), then it might be easiest to just define equivalent values in Perl space with the same names:
 
 ```perl
 package Archive::Libarchive::FFI;
