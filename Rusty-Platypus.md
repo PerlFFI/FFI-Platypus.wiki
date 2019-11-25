@@ -118,3 +118,28 @@ mod tests {
     }
 }
 ```
+
+There is a lot to unpack here, but basically we've implemented a private Person struct in Rust, with 
+two methods that get name and lucky number attributes for th Person's name and lucky number.  We've 
+also written some tests so that we can test the crate to make sure that it works as expected.
+
+What's interesting from an FFI perspective is that we've defined a FFI/C API interface for the Person 
+calss.  We use what C calls a `void *` pointer, and what we call in Platypus an `opaque` type to 
+represent that class in FFI.
+
+```rust
+type CPerson = c_void;
+```
+
+Now we can define constructors and accessor methods in the same way that we did in C.
+
+```rust
+#[no_mangle]
+pub extern "C" fn person_new(_class: *const i8, name: *const i8, lucky_number: i32) -> *mut CPerson
+```
+
+The `#[no_mangle]` and `pub extern "C"` tell the Rust compiler to use the C ABI, and unmangled names 
+so these functions can be called from C or FFI.
+
+The body of the constructor takes C types and creates a new instance of the Rust Person struct, which uses
+the native Rust types internally.  There is some unsafe code here because we are interfacing with 
