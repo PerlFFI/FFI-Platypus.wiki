@@ -1,0 +1,1 @@
+In a separate article I mentioned that you can use [FFI::Platypus](https://metacpan.org/pod/FFI::Platypus)'s bundling interface to write Perl extensions and bindings to languages other than C.  Lets see how that actually works by trying to write a Perl extension in Rust.
