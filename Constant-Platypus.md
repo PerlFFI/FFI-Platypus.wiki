@@ -53,7 +53,8 @@ This adds a lot of overhead though, for something that will never change.  Each 
 #include <ffi_platypus_bundle.h>
 #include <archive.h>
 
-void ffi_pl_bundle_constant(const char *package, ffi_platypus_constant_t *c)
+void
+ffi_pl_bundle_constant(const char *package, ffi_platypus_constant_t *c)
 {
   c->set_int("ARCHIVE_EOF",    ARCHIVE_EOF);
   c->set_int("ARCHIVE_OK",     ARCHIVE_OK);
@@ -64,7 +65,7 @@ void ffi_pl_bundle_constant(const char *package, ffi_platypus_constant_t *c)
 }
 ```
 
-The API for the `ffi_platypus_const_t` object lets you define different types of constants.  See [FFI::Platypus::Constant](https://metacpan.org/pod/FFI::Platypus::Constant) for more details.  The Perl code that goes along with this doesn't have to do anything special except for to call `$ffi->bundle`, which means that if you need to add or modify constants you only need to do it in one place:
+The API for the `ffi_platypus_const_t` object lets you define different types of constants.  See [FFI::Platypus::Constant](https://metacpan.org/pod/FFI::Platypus::Constant) for more details.  (Floating point, string and integer types are supported).  The Perl code that goes along with this doesn't have to do anything special except for to call `$ffi->bundle`, because Platypus knows to call `ffi_pl_bundle_constant` if it has been defined.  This means that if you need to add or modify constants you only need to do it in one place:
 
 ```perl
 package Archive::Libarchive::FFI {
